@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: postgres:16
+    container_name: mini_ledger_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mini_ledger
+      POSTGRES_USER: ledger_user
+      POSTGRES_PASSWORD: ado
+    ports:
+      - "5433:5432"
+    volumes:
+      - ledger_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ledger_pgdata:
