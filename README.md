@@ -13,12 +13,33 @@ A FastAPI and PostgreSQL accounting API focused on immutable-style posting bound
 - **SQL Audit**: DBeaver (`mini_ledger_audit.sql` executed with `Alt + X`)
 
 ## Project Structure
-- `backend/` — FastAPI app, routes, schemas, and ledger logic
-- `db/migrations/` — Database schema and migration scripts
-- `tests/` — Automated test suite
-- `docker-compose.yml` — Local PostgreSQL service definition
+- `backend/` — FastAPI app, routes, schemas, and ledger logic[cite: 6]
+- `db/migrations/` — Database schema and migration scripts[cite: 6]
+- `tests/` — Automated test suite[cite: 6]
+- `docker-compose.yml` — Local PostgreSQL service definition[cite: 6]
 
 ## Quickstart
-1. Start PostgreSQL:
+1. Start PostgreSQL in Docker:
    ```powershell
    docker compose up -d
+   ```
+2. Activate the Python virtual environment and install dependencies (if needed):
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+3. Run database migrations from `db/migrations/`:
+   ```powershell
+   # Run your project's migration tool or apply SQL files in db/migrations/
+   ```
+4. Start the FastAPI server:
+   ```powershell
+   uvicorn backend.main:app --reload
+   ```
+5. Open Swagger UI and verify the database:
+   - API docs: `http://localhost:8000/docs`
+   - SQL audit: open `mini_ledger_audit.sql` in DBeaver and run with `Alt + X`
+
+## Verification
+- Run `pytest` (or your test runner) inside `tests/`.
+- Open `mini_ledger_audit.sql` in DBeaver and run the multi-query audit (`Alt + X`) to inspect invoices, allocations, and `ledger_entries` together.
