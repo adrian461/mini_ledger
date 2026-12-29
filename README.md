@@ -13,10 +13,10 @@ A FastAPI and PostgreSQL accounting API focused on immutable-style posting bound
 - **SQL Audit**: DBeaver (`mini_ledger_audit.sql` executed with `Alt + X`)
 
 ## Project Structure
-- `backend/` — FastAPI app, routes, schemas, and ledger logic[cite: 6]
-- `db/migrations/` — Database schema and migration scripts[cite: 6]
-- `tests/` — Automated test suite[cite: 6]
-- `docker-compose.yml` — Local PostgreSQL service definition[cite: 6]
+- `backend/` — FastAPI app, routes, schemas, and ledger logic
+- `db/migrations/` — Database schema and migration scripts
+- `tests/` — Automated test suite
+- `docker-compose.yml` — Local PostgreSQL service definition
 
 ## Quickstart
 1. Start PostgreSQL in Docker:
